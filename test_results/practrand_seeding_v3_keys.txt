@@ -1,0 +1,40 @@
+D:\Projects\KCLHash\x64\Release>.\RNG_test.exe cldiff_v3 -ttseed64 -multithreaded -tlmax 16GB
+RNG_test using PractRand version 0.94
+RNG = SeedingTester(cldiff_v3), seed = 0xad9685e3
+test set = core, folding = standard (64 bit)
+
+rng=SeedingTester(cldiff_v3), seed=0xad9685e3
+length= 64 megabytes (2^23 seeds), time= 3.8 seconds
+  no anomalies in 177 test result(s)
+
+rng=SeedingTester(cldiff_v3), seed=0xad9685e3
+length= 128 megabytes (2^24 seeds), time= 9.4 seconds
+  no anomalies in 193 test result(s)
+
+rng=SeedingTester(cldiff_v3), seed=0xad9685e3
+length= 256 megabytes (2^25 seeds), time= 17.4 seconds
+  no anomalies in 210 test result(s)
+
+rng=SeedingTester(cldiff_v3), seed=0xad9685e3
+length= 512 megabytes (2^26 seeds), time= 32.3 seconds
+  no anomalies in 226 test result(s)
+
+rng=SeedingTester(cldiff_v3), seed=0xad9685e3
+length= 1 gigabyte (2^27 seeds), time= 61.7 seconds
+  no anomalies in 243 test result(s)
+
+rng=SeedingTester(cldiff_v3), seed=0xad9685e3
+length= 2 gigabytes (2^28 seeds), time= 121 seconds
+  no anomalies in 261 test result(s)
+
+rng=SeedingTester(cldiff_v3), seed=0xad9685e3
+length= 4 gigabytes (2^29 seeds), time= 236 seconds
+  no anomalies in 277 test result(s)
+
+rng=SeedingTester(cldiff_v3), seed=0xad9685e3
+length= 8 gigabytes (2^30 seeds), time= 468 seconds
+  no anomalies in 294 test result(s)
+
+rng=SeedingTester(cldiff_v3), seed=0xad9685e3
+length= 16 gigabytes (2^31 seeds), time= 930 seconds
+  no anomalies in 310 test result(s)

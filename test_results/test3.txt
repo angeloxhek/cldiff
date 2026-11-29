@@ -1,0 +1,33 @@
+D:\Projects\KCLHash\x64\Release>test3.exe
+==================================================================================================================================================================
+  CLDiff — SAC & Delta Hamming-Weight Distribution Test (Approx. Bonferroni-adjusted p-values, nominal alpha = 1e-4)
+  Mode           : FULL (1 predeclared seed(s), C++ std=202302)
+  Gated Criteria : Output Bit-SAC Matrix (p_bonf >= 1e-4), Output Delta-Weight Chi2 (p_bonf >= 1e-4, per-word in V2),
+                   Zero Collisions = 0 + Deterministic T-Function Upper-Triangular Jacobian Invariant for V1.
+  Diagnostic Only: State Transition Diffusion (marked 'State(diag)').
+  Sensitivity    : Rejection threshold |80%-power MDB| from p=0.50 at nominal alpha_bonf=1e-4:
+                   V1: +/-0.0035 |+/-0.0040|  |  V2: +/-0.0281 |+/-0.0314|  |  V3: +/-0.0050 |+/-0.0057|
+==================================================================================================================================================================
+  Generator      | Output Avg (p_bonf)         | Min/Max (Col)   | Worst Cell [In->Out]       | Chi2/dof (p_b) | State Diffusion (Diagnostic)
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  V1 (Warmup 0)  | 32.0005/64 (p_bonf=1.0e+00) | 11 / 54 (col:0) | p[ 7]->b63 (4.02 sig)      | 1.64 (p=1.0e+00) | State(diag): g'=31.67/64, T-tri:OK [5.9 s]
+  V1 (Warmup 1)  | 31.9997/64 (p_bonf=1.0e+00) | 10 / 53 (col:0) | p[46]->b12 (3.57 sig)      | 1.59 (p=1.0e+00) | State(diag): g'=32.00/64, T-tri:OK [8.6 s]
+  V1 (Warmup 4)  | 31.9997/64 (p_bonf=1.0e+00) | 10 / 55 (col:0) | p[26]->b59 (3.65 sig)      | 1.84 (p=1.0e+00) | State(diag): g'=32.00/64, T-tri:OK [16.5 s]
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  V2 (Warmup 0)  | 31.9998/64 (p_bonf=1.0e+00) |  8 / 56 (col:0) | g[13]->w468.b60 (5.27 sig) | 2.84 (p=1.0e+00) | State(diag): 128.00/256 (max 4.33sig) [44.4 s]
+  V2 (Warmup 1)  | 32.0000/64 (p_bonf=1.0e+00) |  9 / 56 (col:0) | g[29]->w077.b1  (5.38 sig) | 2.62 (p=1.0e+00) | State(diag): 128.00/256 (max 4.25sig) [60.0 s]
+  V2 (Warmup 4)  | 32.0000/64 (p_bonf=1.0e+00) | 10 / 55 (col:0) | w[40]->w186.b16 (5.48 sig) | 2.85 (p=1.0e+00) | State(diag): 128.00/256 (max 4.58sig) [107.0 s]
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  V3 (Warmup 0)  | 32.0002/64 (p_bonf=1.0e+00) | 11 / 54 (col:0) | p[13]->b40 (4.06 sig)      | 1.81 (p=1.0e+00) | State(diag): 128.00/256 (max 4.37sig) [15.0 s]
+  V3 (Warmup 1)  | 32.0000/64 (p_bonf=1.0e+00) | 11 / 54 (col:0) | w[39]->b17 (4.02 sig)      | 2.04 (p=1.0e+00) | State(diag): 128.00/256 (max 4.13sig) [23.7 s]
+  V3 (Warmup 4)  | 32.0011/64 (p_bonf=1.0e+00) | 11 / 54 (col:0) | x[43]->b36 (4.17 sig)      | 1.96 (p=1.0e+00) | State(diag): 128.00/256 (max 4.23sig) [48.7 s]
+==================================================================================================================================================================
+
+  --- Low-Entropy / Sparse State Test (Exhaustive over Bounded Hamming Weight) ---
+  Note: Cell rates are aggregated across all sparse base states; Pair HW tracks individual pair bounds.
+  V1 Sparse (Weights 0..2,  8257 bases): Avg=31.9969/64 | Cell rate:[0.4800..0.5198] (eng:[0.40..0.60]) | Pair HW:[12..51] | Col:0 [OK]
+  V2 Sparse (Weights 0..1,   257 bases): Avg=32.0003/64 | Cell rate:[0.2996..0.7043] (eng:[0.15..0.85]) | Pair HW:[12..55] | Col:0 [OK]
+  V3 Sparse (Weights 0..2, 32897 bases): Avg=32.0000/64 | Cell rate:[0.4884..0.5099] (eng:[0.45..0.55]) | Pair HW:[12..53] | Col:0 [OK]
+==================================================================================================================================================================
+  OVERALL RESULT: PASSED (0)
+==================================================================================================================================================================

@@ -1,0 +1,31 @@
+cmake_minimum_required(VERSION 3.20)
+project(cldiff VERSION 3.0.0 LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(NOT MSVC)
+    find_package(OpenMP REQUIRED)
+endif()
+find_package(Threads REQUIRED)
+
+add_library(cldiff INTERFACE)
+target_include_directories(cldiff INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+
+function(add_cldiff_test target_name src_file)
+    add_executable(${target_name} ${src_file})
+    target_link_libraries(${target_name} PRIVATE cldiff Threads::Threads)
+    if(MSVC)
+        target_compile_options(${target_name} PRIVATE /O2 /Oi /Ot /arch:AVX2 /openmp:llvm /W4 /wd4324 /utf-8)
+    else()
+        target_link_libraries(${target_name} PRIVATE OpenMP::OpenMP_CXX)
+        target_compile_options(${target_name} PRIVATE -O3 -march=native -Wall -Wextra)
+    endif()
+endfunction()
+
+add_cldiff_test(test  test.cpp)
+add_cldiff_test(test2 test2.cpp)
+add_cldiff_test(test3 test3.cpp)
+add_cldiff_test(test4 test4.cpp)
+add_cldiff_test(test5 test5.cpp)
