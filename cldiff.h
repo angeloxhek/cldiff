@@ -449,7 +449,7 @@ CLDIFF_H_CONSTEXPR CLDIFF_H_FORCEINLINE Ty cldiffv3_fast(
     Ty s0 = static_cast<Ty>(p0 + (((p0 * p0) | c5)));
     Ty s1 = static_cast<Ty>(g0 ^ cldiff_detail::rotl<Ty>(s0, shift_a) ^ c3);
     Ty s2 = static_cast<Ty>(w0 + ((s1 ^ x0) | c1));
-    Ty s3 = static_cast<Ty>(x0 + (((s2 * s2) | c5)) ^ cldiff_detail::rotr<Ty>(p0, shift_b));
+    Ty s3 = static_cast<Ty>((x0 + ((s2 * s2) | c5)) ^ cldiff_detail::rotr<Ty>(p0, shift_b));
 
     for (size_t r = 1; r <= Rounds; ++r) {
         Ty rc = static_cast<Ty>(r);
@@ -741,7 +741,7 @@ CLDIFF_H_CONSTEXPR CLDIFF_H_FORCEINLINE Ty cldiffv3(
         TYPE s0 = (TYPE)(p0 + (((p0 * p0) | c5))); \
         TYPE s1 = (TYPE)(g0 ^ cldiff_rotl_##SUFFIX(s0, shift_a) ^ c3); \
         TYPE s2 = (TYPE)(w0 + ((s1 ^ x0) | c1)); \
-        TYPE s3 = (TYPE)(x0 + (((s2 * s2) | c5)) ^ cldiff_rotr_##SUFFIX(p0, shift_b)); \
+        TYPE s3 = (TYPE)((x0 + ((s2 * s2) | c5)) ^ cldiff_rotr_##SUFFIX(p0, shift_b)); \
         for (size_t r = 1; r <= 5; ++r) { \
             TYPE rc = (TYPE)r; \
             s0 = (TYPE)(s0 + s1 + rc); \
